@@ -1,0 +1,27 @@
+/* 見出しの色 */
+.title {
+  color: #2563eb;
+}
+
+/* ボタンの見た目 */
+.my-button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin: 4px;
+  cursor: pointer;
+}
+
+/* 文章を枠で囲む */
+.about {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 16px;
+}
+
+.avatar {
+    border-radius: 50%;
+}
