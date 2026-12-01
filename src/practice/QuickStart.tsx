@@ -1,6 +1,35 @@
 import { useState } from 'react';
 import './QuickStart.css';
 
+type SharedButtonProps = {
+    count: number;
+    onClick: () => void;
+};
+
+function SharedButton({ count, onClick }; SharedButtonProps) {
+    return (
+        <button className="my-button" onClick={onClick}>
+            {count} 回押されました（共有）
+        </button>
+    );
+}
+
+function SharedCounter() {
+    const [count, setCount] = useState(0);
+
+    function handleClick() {
+        setCount(count + 1);
+    }
+
+    return (
+        <div className="about">
+            <h2>コンポーネント間でのデータ共有</h2>
+            <SharedButton count={count} onClick={handleClick} />
+            <SharedButton count={count} onClick={handleClick} />
+        </div>
+    );
+}
+
 function EventPractice() {
     const [text, setText] = useState('');
 
@@ -165,6 +194,7 @@ export default function QuickStart() {
             <LoginStatus />
             <ShoppingList />
             <EventPractice />
+            <SharedCounter />
         </div>
     );
 }
