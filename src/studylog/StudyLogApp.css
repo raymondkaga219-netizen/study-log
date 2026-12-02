@@ -1,0 +1,177 @@
+/* 学習記録アプリの見た目です。StudyLogApp.tsx で読み込みます。
+   var(--text) などは、index.css で決めた色です。ダークモードでは自動で切り替わります。
+   ほかの画面に影響しないように、クラス名は study-log か、その中の部品だけに付けます。 */
+
+/* ---- 全体 ---- */
+.study-log {
+  /* このアプリだけで使う色 */
+  --button-bg: #7c3aed;
+  --error: #b42318;
+
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+  box-sizing: border-box; /* 余白を幅の中に含める（はみ出しを防ぐ） */
+  text-align: left;
+}
+
+/* ダークモードのときは、背景が暗いので明るい赤にします */
+@media (prefers-color-scheme: dark) {
+  .study-log {
+    --error: #ff9b91;
+  }
+}
+
+.study-log h1 {
+  font-size: 36px;
+  text-align: center;
+}
+
+/* ---- 枠（合計・フォーム・記録1件で共通） ---- */
+.study-log .card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* ---- 合計 ---- */
+.study-log .summary {
+  display: grid; /* 横に並べる */
+  grid-template-columns: 1fr 1fr; /* 同じ幅の2列 */
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.study-log .summary-total {
+  font-size: 32px;
+  line-height: 1.4;
+  color: var(--text-h);
+}
+
+.study-log .summary-list {
+  margin: 0;
+  padding: 0;
+  list-style: none; /* 行の頭の「・」を消す */
+}
+
+.study-log .summary-list li {
+  display: flex;
+  justify-content: space-between; /* 項目名を左、時間を右に寄せる */
+}
+
+/* ---- フォーム ---- */
+.study-log .record-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.study-log .field label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.study-log .field input,
+.study-log .field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  border: 1px solid var(--text);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit; /* 文字の大きさと種類を、まわりと同じにする */
+}
+
+/* メモとボタンは、3列分の幅を使います */
+.study-log .field-wide,
+.study-log .form-buttons {
+  grid-column: 1 / -1; /* 最初の列から最後の列まで */
+}
+
+.study-log .error {
+  color: var(--error);
+}
+
+/* ---- ボタン ---- */
+.study-log button {
+  min-height: 40px;
+  padding: 6px 16px;
+  border: 1px solid var(--text);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.study-log .primary-button {
+  border-color: var(--button-bg);
+  background: var(--button-bg);
+  color: #fff;
+}
+
+.study-log .form-buttons,
+.study-log .record-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---- 一覧 ---- */
+.study-log .record-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* 長いメモがあっても、幅が広がらないようにする */
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-log .record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.study-log .record-body {
+  min-width: 0; /* 長いメモがあっても、ボタンを押し出さないようにする */
+}
+
+.study-log .record-info {
+  display: flex;
+  flex-wrap: wrap; /* 入りきらないときは折り返す */
+  align-items: center;
+  gap: 4px 12px;
+  color: var(--text-h);
+}
+
+.study-log .category {
+  padding: 0 8px;
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  background: var(--accent-bg);
+}
+
+.study-log .record-memo {
+  overflow-wrap: anywhere; /* 切れ目のない長い文字でも折り返す */
+}
+
+.study-log .record-buttons {
+  flex-shrink: 0; /* ボタンが縮まないようにする */
+}
+
+/* ---- スマホ（幅600px以下） ---- */
+@media (max-width: 600px) {
+  .study-log .summary,
+  .study-log .record-form {
+    grid-template-columns: minmax(0, 1fr); /* 縦に1列で並べる */
+  }
+
+  .study-log .record-item {
+    flex-direction: column; /* 内容の下にボタンを置く */
+    align-items: stretch;
+  }
+}

@@ -6,6 +6,7 @@ import RecordList from './RecordList.tsx';
 import Summary from './Summary.tsx';
 import { loadRecords, saveRecords } from './recordStorage.ts';
 import type { StudyRecord } from './types.ts';
+import './StudyLogApp.css';
 
 export default function StudyLogApp() {
   // 記録の一覧を state で持ちます。初期値は localStorage から読み込みます。
@@ -48,13 +49,15 @@ export default function StudyLogApp() {
   }
 
   return (
-    <main>
+    <main className="study-log">
       <h1>学習記録</h1>
       {isSaveFailed && (
-        <p role="alert">記録を保存できませんでした。再読み込みすると、変更が消えることがあります。</p>
+        <p role="alert" className="error">記録を保存できませんでした。再読み込みすると、変更が消えることがあります。</p>
       )}
       <Summary records={records} />
-      <RecordForm onSubmit={handleAdd} />
+      <div className="card">
+        <RecordForm onSubmit={handleAdd} />
+      </div>
       <RecordList records={records} onDelete={handleDelete} onUpdate={handleUpdate} />
     </main>
   );

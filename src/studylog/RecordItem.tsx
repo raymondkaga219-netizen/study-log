@@ -35,7 +35,7 @@ export default function RecordItem({ record, onDelete, onUpdate }: RecordItemPro
   // 編集中は、フォームを表示してここで終わります。
   if (isEditing) {
     return (
-      <li>
+      <li className="card">
         <RecordForm
           initialRecord={record}
           onSubmit={handleUpdate}
@@ -46,15 +46,24 @@ export default function RecordItem({ record, onDelete, onUpdate }: RecordItemPro
   }
 
   return (
-    <li>
+    <li className="card record-item">
       {/* { } の中には JavaScript の式を書けます。ここでは record の各値を表示しています */}
-      {record.date}　{record.category}　{record.minutes}分　{record.memo}{' '}
-      <button type="button" onClick={() => setIsEditing(true)}>
-        編集
-      </button>
-      <button type="button" onClick={handleDeleteClick}>
-        削除
-      </button>
+      <div className="record-body">
+        <div className="record-info">
+          <span>{record.date}</span>
+          <span className="category">{record.category}</span>
+          <span>{record.minutes}分</span>
+        </div>
+        <div className="record-memo">{record.memo}</div>
+      </div>
+      <div className="record-buttons">
+        <button type="button" onClick={() => setIsEditing(true)}>
+          編集
+        </button>
+        <button type="button" onClick={handleDeleteClick}>
+          削除
+        </button>
+      </div>
     </li>
   );
 }

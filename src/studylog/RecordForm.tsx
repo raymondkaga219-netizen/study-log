@@ -94,10 +94,10 @@ export default function RecordForm({ initialRecord, onSubmit, onCancel }: Record
 
   return (
     // noValidate は、ブラウザ標準の入力チェックを止める指定です（自分で書いたメッセージを出すため）。
-    <form onSubmit={handleSubmit} noValidate>
-      <div>
+    <form className="record-form" onSubmit={handleSubmit} noValidate>
+      <div className="field">
         {/* htmlFor と id を同じにすると、ラベルと入力欄が結びつきます */}
-        <label htmlFor={`${formId}-date`}>日付</label>{' '}
+        <label htmlFor={`${formId}-date`}>日付</label>
         <input
           id={`${formId}-date`}
           type="date"
@@ -105,11 +105,11 @@ export default function RecordForm({ initialRecord, onSubmit, onCancel }: Record
           onChange={(event) => setDate(event.target.value)}
         />
         {/* && は、左側があるときだけ右側を表示する書き方です */}
-        {errors.date && <p role="alert">{errors.date}</p>}
+        {errors.date && <p role="alert" className="error">{errors.date}</p>}
       </div>
 
-      <div>
-        <label htmlFor={`${formId}-category`}>項目</label>{' '}
+      <div className="field">
+        <label htmlFor={`${formId}-category`}>項目</label>
         <select
           id={`${formId}-category`}
           value={category}
@@ -123,11 +123,11 @@ export default function RecordForm({ initialRecord, onSubmit, onCancel }: Record
             </option>
           ))}
         </select>
-        {errors.category && <p role="alert">{errors.category}</p>}
+        {errors.category && <p role="alert" className="error">{errors.category}</p>}
       </div>
 
-      <div>
-        <label htmlFor={`${formId}-minutes`}>時間（分）</label>{' '}
+      <div className="field">
+        <label htmlFor={`${formId}-minutes`}>時間（分）</label>
         <input
           id={`${formId}-minutes`}
           type="number"
@@ -136,11 +136,11 @@ export default function RecordForm({ initialRecord, onSubmit, onCancel }: Record
           value={minutes}
           onChange={(event) => setMinutes(event.target.value)}
         />
-        {errors.minutes && <p role="alert">{errors.minutes}</p>}
+        {errors.minutes && <p role="alert" className="error">{errors.minutes}</p>}
       </div>
 
-      <div>
-        <label htmlFor={`${formId}-memo`}>メモ</label>{' '}
+      <div className="field field-wide">
+        <label htmlFor={`${formId}-memo`}>メモ</label>
         <input
           id={`${formId}-memo`}
           type="text"
@@ -149,13 +149,15 @@ export default function RecordForm({ initialRecord, onSubmit, onCancel }: Record
         />
       </div>
 
-      {/* 条件 ? A : B は、条件が true なら A、false なら B を表示する書き方です */}
-      <button type="submit">{initialRecord === undefined ? '追加' : '保存'}</button>
-      {onCancel && (
-        <button type="button" onClick={onCancel}>
-          キャンセル
-        </button>
-      )}
+      <div className="form-buttons">
+        {/* 条件 ? A : B は、条件が true なら A、false なら B を表示する書き方です */}
+        <button type="submit" className="primary-button">{initialRecord === undefined ? '追加' : '保存'}</button>
+        {onCancel && (
+          <button type="button" onClick={onCancel}>
+            キャンセル
+          </button>
+        )}
+      </div>
     </form>
   );
 }
