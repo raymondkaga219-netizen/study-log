@@ -6,7 +6,7 @@ type SharedButtonProps = {
     onClick: () => void;
 };
 
-function SharedButton({ count, onClick }; SharedButtonProps) {
+function SharedButton({ count, onClick }: SharedButtonProps) {
     return (
         <button className="my-button" onClick={onClick}>
             {count} 回押されました（共有）
@@ -44,7 +44,7 @@ function EventPractice() {
     return (
         <div className="about">
             <h2>イベントへの応答</h2>
-            <input vale={text} onChange={handleChange} placeholder="何か入力してください" />
+            <input value={text} onChange={handleChange} placeholder="何か入力してください" />
             <p>入力中の文字：{text}</p>
             <p>文字数：{text.length}</p>
             {}
