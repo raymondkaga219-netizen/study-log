@@ -18,11 +18,11 @@ export default function RecordList({ records, onDelete, onUpdate }: RecordListPr
 
   // 記録が1件もないときは、そのことを表示します。
   if (sortedRecords.length === 0) {
-    return <p>まだ記録がありません。</p>;
+    return <p className="record-list">まだ記録がありません。</p>;
   }
 
   return (
-    <ul>
+    <ul className="record-list">
       {/* map() で、記録1件ごとに RecordItem を1つ作ります。
           key は React がどの行かを見分けるための目印で、id を使います */}
       {sortedRecords.map((record) => (

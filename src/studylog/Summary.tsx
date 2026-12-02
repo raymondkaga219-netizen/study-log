@@ -24,20 +24,27 @@ export default function Summary({ records }: SummaryProps) {
   const weekMinutes = sumMinutesInRange(records, start, end);
 
   return (
-    <section>
-      <h2>今週の合計</h2>
-      <p>
-        {start} 〜 {end}：{formatMinutes(weekMinutes)}
-      </p>
+    // HTML の class は、React では className と書きます。
+    <section className="summary">
+      <div className="card">
+        <h2>今週の合計</h2>
+        <p className="summary-total">{formatMinutes(weekMinutes)}</p>
+        <p>
+          {start} 〜 {end}
+        </p>
+      </div>
 
-      <h2>項目ごとの合計（全期間）</h2>
-      <ul>
-        {CATEGORIES.map((category) => (
-          <li key={category}>
-            {category}：{formatMinutes(sumMinutesByCategory(records, category))}
-          </li>
-        ))}
-      </ul>
+      <div className="card">
+        <h2>項目ごとの合計（全期間）</h2>
+        <ul className="summary-list">
+          {CATEGORIES.map((category) => (
+            <li key={category}>
+              <span>{category}</span>
+              <span>{formatMinutes(sumMinutesByCategory(records, category))}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
