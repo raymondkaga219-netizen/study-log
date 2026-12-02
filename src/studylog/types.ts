@@ -12,3 +12,7 @@ export type StudyRecord = {
   minutes: number; // 勉強した時間（分）。1〜600
   memo: string; // ひとことメモ
 };
+
+// 項目の一覧です。フォームの選択肢を作るときと、入力チェックで使います。
+// 型（Category）は実行時には消えてしまうので、画面で使うための「値」として別に用意します。
+export const CATEGORIES: Category[] = ['React', 'Spring Boot', 'PM試験', 'その他'];
