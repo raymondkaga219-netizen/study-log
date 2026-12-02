@@ -17,11 +17,27 @@ export default function StudyLogApp() {
     setRecords([...records, newRecord]);
   }
 
+  // id が一致する記録を1件削除します。RecordItem の削除ボタンから呼ばれます。
+  function handleDelete(id: string) {
+    // filter は、条件が true のものだけを残した「新しい配列」を作ります。
+    // 「削除する id と違うもの」を残すので、結果として1件消えます。
+    setRecords(records.filter((record) => record.id !== id));
+  }
+
+  // 編集した記録で、元の記録を置き換えます。
+  function handleUpdate(updatedRecord: StudyRecord) {
+    // map は、1件ずつ変換した「新しい配列」を作ります。
+    // id が同じものだけ編集後の記録に入れ替え、ほかはそのまま残します。
+    setRecords(
+      records.map((record) => (record.id === updatedRecord.id ? updatedRecord : record)),
+    );
+  }
+
   return (
     <main>
       <h1>学習記録</h1>
-      <RecordForm onAdd={handleAdd} />
-      <RecordList records={records} />
+      <RecordForm onSubmit={handleAdd} />
+      <RecordList records={records} onDelete={handleDelete} onUpdate={handleUpdate} />
     </main>
   );
 }
