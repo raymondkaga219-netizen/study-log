@@ -4,9 +4,12 @@ import RecordItem from './RecordItem.tsx';
 
 type RecordListProps = {
   records: StudyRecord[];
+  // 親から受け取り、そのまま RecordItem に渡します。
+  onDelete: (id: string) => void;
+  onUpdate: (updatedRecord: StudyRecord) => void;
 };
 
-export default function RecordList({ records }: RecordListProps) {
+export default function RecordList({ records, onDelete, onUpdate }: RecordListProps) {
   // 日付の新しい順に並べ替えます。
   // sort() は元の配列を書き換えてしまうので、[...records] でコピーを作ってから並べ替えます。
   // 日付は 'YYYY-MM-DD' の形なので、文字列のまま比べても日付の順になります。
@@ -23,7 +26,7 @@ export default function RecordList({ records }: RecordListProps) {
       {/* map() で、記録1件ごとに RecordItem を1つ作ります。
           key は React がどの行かを見分けるための目印で、id を使います */}
       {sortedRecords.map((record) => (
-        <RecordItem key={record.id} record={record} />
+        <RecordItem key={record.id} record={record} onDelete={onDelete} onUpdate={onUpdate} />
       ))}
     </ul>
   );

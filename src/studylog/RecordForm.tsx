@@ -1,12 +1,16 @@
-// 学習記録を追加するための入力フォームです。
-import { useState } from 'react';
+// 学習記録の入力フォームです。追加と編集の両方で使います。
+import { useId, useState } from 'react';
 import type { SubmitEvent } from 'react';
 import { CATEGORIES } from './types.ts';
 import type { StudyRecord } from './types.ts';
 
 type RecordFormProps = {
-  // 入力チェックに通った記録を、親（StudyLogApp）に渡すための関数です。
-  onAdd: (newRecord: StudyRecord) => void;
+  // 編集するときだけ、元の記録を受け取ります。? が付いているので、追加のときは渡しません。
+  initialRecord?: StudyRecord;
+  // 入力チェックに通った記録を、親に渡すための関数です。
+  onSubmit: (record: StudyRecord) => void;
+  // 編集をやめるときの関数です。追加のときは渡しません。
+  onCancel?: () => void;
 };
 
 // 入力欄ごとのエラーメッセージの型です。
@@ -17,17 +21,23 @@ type FormErrors = {
   minutes?: string;
 };
 
-export default function RecordForm({ onAdd }: RecordFormProps) {
-  // 入力欄の値です。入力欄から届く値は文字列なので、時間もいったん文字列で持ちます。
-  const [date, setDate] = useState('');
-  const [category, setCategory] = useState('');
-  const [minutes, setMinutes] = useState('');
-  const [memo, setMemo] = useState('');
+export default function RecordForm({ initialRecord, onSubmit, onCancel }: RecordFormProps) {
+  // 画面の中で重ならない id を作ります。
+  // 追加と編集のフォームが同時に表示されても、ラベルと入力欄の結びつきが混ざらないようにするためです。
+  const formId = useId();
+
+  // 入力欄の値です。編集のときは元の記録の値、追加のときは空から始めます。
+  // ?. は「initialRecord がなければ undefined にする」、?? は「undefined なら右側を使う」という書き方です。
+  // 入力欄から届く値は文字列なので、時間もいったん文字列で持ちます。
+  const [date, setDate] = useState(initialRecord?.date ?? '');
+  const [category, setCategory] = useState<string>(initialRecord?.category ?? '');
+  const [minutes, setMinutes] = useState(initialRecord?.minutes.toString() ?? '');
+  const [memo, setMemo] = useState(initialRecord?.memo ?? '');
 
   // 画面に表示するエラーメッセージです。{} はエラーなしを表します。
   const [errors, setErrors] = useState<FormErrors>({});
 
-  // フォームが送信されたとき（追加ボタンを押す、または Enter キー）に呼ばれます。
+  // フォームが送信されたとき（追加・保存ボタンを押す、または Enter キー）に呼ばれます。
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     // ブラウザが標準で行う送信（ページの再読み込み）を止めます。
     event.preventDefault();
@@ -57,25 +67,29 @@ export default function RecordForm({ onAdd }: RecordFormProps) {
     // 今回の結果で、前回のエラー表示を置き換えます。
     setErrors(newErrors);
 
-    // エラーが1つでもあれば、追加せずに終わります。
+    // エラーが1つでもあれば、親に渡さずに終わります。
     // selectedCategory の確認は、この先では undefined でないことを TypeScript に伝えるためです。
     if (Object.keys(newErrors).length > 0 || selectedCategory === undefined) {
       return;
     }
 
-    onAdd({
-      id: crypto.randomUUID(),
+    onSubmit({
+      // 編集のときは元の id のまま、追加のときは新しい id を作ります。
+      id: initialRecord?.id ?? crypto.randomUUID(),
       date, // date: date の省略形
       category: selectedCategory,
       minutes: minutesNumber,
       memo,
     });
 
-    // 追加できたので、フォームを空に戻します。
-    setDate('');
-    setCategory('');
-    setMinutes('');
-    setMemo('');
+    // 追加のときは、次の入力のためにフォームを空に戻します。
+    // 編集のときは、フォームそのものが消えるので何もしません。
+    if (initialRecord === undefined) {
+      setDate('');
+      setCategory('');
+      setMinutes('');
+      setMemo('');
+    }
   }
 
   return (
@@ -83,9 +97,9 @@ export default function RecordForm({ onAdd }: RecordFormProps) {
     <form onSubmit={handleSubmit} noValidate>
       <div>
         {/* htmlFor と id を同じにすると、ラベルと入力欄が結びつきます */}
-        <label htmlFor="record-date">日付</label>{' '}
+        <label htmlFor={`${formId}-date`}>日付</label>{' '}
         <input
-          id="record-date"
+          id={`${formId}-date`}
           type="date"
           value={date}
           onChange={(event) => setDate(event.target.value)}
@@ -95,9 +109,9 @@ export default function RecordForm({ onAdd }: RecordFormProps) {
       </div>
 
       <div>
-        <label htmlFor="record-category">項目</label>{' '}
+        <label htmlFor={`${formId}-category`}>項目</label>{' '}
         <select
-          id="record-category"
+          id={`${formId}-category`}
           value={category}
           onChange={(event) => setCategory(event.target.value)}
         >
@@ -113,9 +127,9 @@ export default function RecordForm({ onAdd }: RecordFormProps) {
       </div>
 
       <div>
-        <label htmlFor="record-minutes">時間（分）</label>{' '}
+        <label htmlFor={`${formId}-minutes`}>時間（分）</label>{' '}
         <input
-          id="record-minutes"
+          id={`${formId}-minutes`}
           type="number"
           min="1"
           max="600"
@@ -126,16 +140,22 @@ export default function RecordForm({ onAdd }: RecordFormProps) {
       </div>
 
       <div>
-        <label htmlFor="record-memo">メモ</label>{' '}
+        <label htmlFor={`${formId}-memo`}>メモ</label>{' '}
         <input
-          id="record-memo"
+          id={`${formId}-memo`}
           type="text"
           value={memo}
           onChange={(event) => setMemo(event.target.value)}
         />
       </div>
 
-      <button type="submit">追加</button>
+      {/* 条件 ? A : B は、条件が true なら A、false なら B を表示する書き方です */}
+      <button type="submit">{initialRecord === undefined ? '追加' : '保存'}</button>
+      {onCancel && (
+        <button type="button" onClick={onCancel}>
+          キャンセル
+        </button>
+      )}
     </form>
   );
 }
