@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import RecordForm from './RecordForm.tsx';
 import RecordList from './RecordList.tsx';
+import Summary from './Summary.tsx';
 import { loadRecords, saveRecords } from './recordStorage.ts';
 import type { StudyRecord } from './types.ts';
 
@@ -52,6 +53,7 @@ export default function StudyLogApp() {
       {isSaveFailed && (
         <p role="alert">記録を保存できませんでした。再読み込みすると、変更が消えることがあります。</p>
       )}
+      <Summary records={records} />
       <RecordForm onSubmit={handleAdd} />
       <RecordList records={records} onDelete={handleDelete} onUpdate={handleUpdate} />
     </main>
