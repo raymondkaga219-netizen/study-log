@@ -13,7 +13,7 @@
 - フロントエンド：React 19 + TypeScript + Vite（このフォルダの直下）
 - リンター：Oxlint（`npm run lint`）。ESLintは使っていない
 - バックエンド（予定）：Spring Boot（Java）、`backend/` フォルダに作る。DBはH2から始め、のちにPostgreSQL。REST API `/api/records`
-- 公開（予定）：GitHub、Vercel（画面）
+- 公開：アプリは公開しない（ログイン機能がないため）。GitHubのコード・README・スクリーンショットで見せ、動作は自分のPCで見せる
 
 ## フォルダの使い分け
 - `src/App.tsx`、`src/App.css`：Viteの見本。**変更しない**（作者が残しておきたいもの）
