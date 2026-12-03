@@ -1,12 +1,12 @@
 // 学習記録の一覧を表示するコンポーネントです。
-import type { StudyRecord } from './types.ts';
+import type { RecordInput, StudyRecord } from './types.ts';
 import RecordItem from './RecordItem.tsx';
 
 type RecordListProps = {
   records: StudyRecord[];
   // 親から受け取り、そのまま RecordItem に渡します。
-  onDelete: (id: string) => void;
-  onUpdate: (updatedRecord: StudyRecord) => void;
+  onDelete: (id: string) => Promise<void>;
+  onUpdate: (id: string, input: RecordInput) => Promise<void>;
 };
 
 export default function RecordList({ records, onDelete, onUpdate }: RecordListProps) {

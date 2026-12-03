@@ -87,6 +87,7 @@
 
 /* メモとボタンは、3列分の幅を使います */
 .study-log .field-wide,
+.study-log .form-message,
 .study-log .form-buttons {
   grid-column: 1 / -1; /* 最初の列から最後の列まで */
 }
@@ -105,6 +106,11 @@
   color: var(--text-h);
   font: inherit;
   cursor: pointer;
+}
+
+.study-log button:disabled {
+  opacity: 0.6; /* 通信中で押せないことが分かるように、薄くする */
+  cursor: not-allowed;
 }
 
 .study-log .primary-button {
