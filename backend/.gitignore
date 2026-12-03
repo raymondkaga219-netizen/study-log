@@ -1,0 +1,10 @@
+# Mavenが作るファイル
+target/
+# H2のデータベースファイル
+data/
+# IDEの設定
+.idea/
+*.iml
+.classpath
+.project
+.settings/
